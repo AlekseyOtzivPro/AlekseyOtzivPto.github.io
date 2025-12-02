@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Алексей ОтзыПро</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        #bioBtn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa726);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+            box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+        }
+        #bioBtn:hover {
+            transform: translateY(-3px);
+        }
+        .bio {
+            margin-top: 25px;
+            text-align: left;
+            display: none;
+            padding: 25px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .link {
+            display: block;
+            background: rgba(255,255,255,0.2);
+            padding: 14px 20px;
+            margin: 12px 0;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            border-left: 4px solid #4fc3f7;
+            transition: all 0.3s;
+        }
+        .link:hover {
+            background: rgba(255,255,255,0.3);
+            padding-left: 25px;
+        }
+        .link::before {
+            content: "🔗 ";
+        }
+        footer {
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Алексей ОтзыПро</h1>
+        <p class="subtitle">Эксперт SMM и цифрового продвижения</p>
+        
+        <button id="bioBtn">BIO</button>
+        
+        <div id="bioContent" class="bio">
+            <!-- Биография загрузится через JS -->
+        </div>
+        
+        <footer>
+            © 2024 Алексей ОтзыПро
+        </footer>
+    </div>
+    
+    <script>
+        // JavaScript прямо в HTML чтобы не создавать отдельный файл
+        document.getElementById('bioBtn').addEventListener('click', function() {
+            const bioContent = document.getElementById('bioContent');
+            const btn = this;
+            
+            if (bioContent.style.display === 'block') {
+                bioContent.style.display = 'none';
+                bioContent.innerHTML = '';
+                btn.textContent = 'BIO';
+                btn.style.background = 'linear-gradient(45deg, #ff6b6b, #ffa726)';
+            } else {
+                // ВСТАВЬ СВОИ ССЫЛКИ ЗДЕСЬ:
+                bioContent.innerHTML = `
+                    <h2>Эксперт в области SMM и цифрового продвижения</h2>
+                    <p>Специализируюсь на комплексных решениях для повышения видимости, управлении репутацией и создании социального доказательства для бизнеса.</p>
+                    
+                    <p>Всегда в доступе: актуальные тарифы, условия и примеры выполненной работы. Готовые решения для усиления вашего онлайн-присутствия.</p>
+                    
+                    <h3>Для сотрудничества и связи:</h3>
+                    <a class="link" href="http://t.me/Fastreviews_bot" target="_blank">Telegram-бот</a>
+                    
+                    <h3>Инфоканал с ценами и примерами:</h3>
+                    <a class="link" href="https://t.me/+hy94Y_gPfRU0YzVi" target="_blank">Канал с ценами</a>
+                    
+                    <h3>Канал с моей репутацией:</h3>
+                    <a class="link" href="https://t.me/+yEs-9YuPkJxiZGQy" target="_blank">Отзывы и кейсы</a>
+                    
+                    <h3>Быстрый заказ:</h3>
+                    <a class="link" href="https://t.me/sqawis" target="_blank">Написать лично</a>
+                `;
+                bioContent.style.display = 'block';
+                btn.textContent = 'Скрыть BIO';
+                btn.style.background = 'linear-gradient(45deg, #ef5350, #d32f2f)';
+            }
+        });
+    </script>
+</body>
+</html>
